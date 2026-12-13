@@ -1077,7 +1077,7 @@ class SubVideo_Encoder_Transformer(nn.Module):
                 param.requires_grad = False
 
     def __init__(self, num_classes=4, pretrained=True, resnet50='resnet50',
-                 feature_extract=True,Encoder_CheckPoint=None):
+                 feature_extract=True,Encoder_CheckPoint=None,size='medium'):
         super(SubVideo_Encoder_Transformer, self).__init__()
 
         self.original_ResNet,_ = helpers.initialize_model(resnet50,num_classes,feature_extract,Encoder_CheckPoint,pretrained)
@@ -1097,7 +1097,16 @@ class SubVideo_Encoder_Transformer(nn.Module):
         #################### Transformer Encoding Layer  ############################
         # expected input is (batch, seq_len, input_size)=(3 subvideos, 25 frames, 2048 features)
         # Transformer configuration
-        self.d_model = 256
+        if(size=='heavy'):
+            self.d_model = 2048
+            self.dim_feedforward=2048
+        elif (size=='medium'):
+            self.d_model = 512
+            self.dim_feedforward = 2048
+        else:
+            self.d_model = 256
+            self.dim_feedforward = 512
+
         self.max_frames = 25
 
         # Project ResNet features to Transformer embedding dimension
@@ -1117,7 +1126,7 @@ class SubVideo_Encoder_Transformer(nn.Module):
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=self.d_model,
             nhead=8,
-            dim_feedforward=512,
+            dim_feedforward=self.dim_feedforward,
             dropout=0.2,
             batch_first=True
         )
