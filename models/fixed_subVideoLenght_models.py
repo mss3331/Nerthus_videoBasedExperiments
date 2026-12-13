@@ -1100,12 +1100,15 @@ class SubVideo_Encoder_Transformer(nn.Module):
         if(size=='heavy'):
             self.d_model = 2048
             self.dim_feedforward=2048
+            self.num_layers=7
         elif (size=='medium'):
             self.d_model = 512
             self.dim_feedforward = 2048
+            self.num_layers=7
         else:
             self.d_model = 256
             self.dim_feedforward = 512
+            self.num_layers=2
 
         self.max_frames = 25
 
@@ -1134,7 +1137,7 @@ class SubVideo_Encoder_Transformer(nn.Module):
         # Transformer Encoder
         self.trail_transformer = nn.TransformerEncoder(
             encoder_layer,
-            num_layers=2
+            num_layers=self.num_layers
         )
 
         # Project the aggregated representation back to ResNet feature dimension
