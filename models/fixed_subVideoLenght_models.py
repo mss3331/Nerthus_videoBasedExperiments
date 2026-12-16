@@ -1077,7 +1077,7 @@ class SubVideo_Encoder_Transformer(nn.Module):
                 param.requires_grad = False
 
     def __init__(self, num_classes=4, pretrained=True, resnet50='resnet50',
-                 feature_extract=True,Encoder_CheckPoint=None,size='medium'):
+                 feature_extract=True,Encoder_CheckPoint=None,size='heavy'):
         super(SubVideo_Encoder_Transformer, self).__init__()
 
         self.original_ResNet,_ = helpers.initialize_model(resnet50,num_classes,feature_extract,Encoder_CheckPoint,pretrained)
