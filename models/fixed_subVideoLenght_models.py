@@ -1098,8 +1098,8 @@ class SubVideo_Encoder_Transformer(nn.Module):
         # expected input is (batch, seq_len, input_size)=(3 subvideos, 25 frames, 2048 features)
         # Transformer configuration
         if(size=='heavy'):
-            self.d_model = 2048
-            self.dim_feedforward=2048
+            self.d_model = 768
+            self.dim_feedforward=3072
             self.num_layers=7
         elif (size=='medium'):
             self.d_model = 512
